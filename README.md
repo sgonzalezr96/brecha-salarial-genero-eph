@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python ejecutar.py
 ```
 
-También se pueden abrir los cuatro notebooks en Jupyter y ejecutar todas las celdas en orden. El primero recupera los originales si faltan en data/raw, muestra sus huellas SHA-256, valida período y claves y crea data/processed/muestra.csv. El segundo regenera descriptivos, brechas p1–p99 y gráficos en results. Los CSV usan coma como separador y punto decimal. La primera ejecución requiere conexión al INDEC si los insumos no están en data/raw.
+También se pueden abrir los cinco notebooks en Jupyter y ejecutar todas las celdas en orden. El primero recupera los originales si faltan en data/raw, muestra sus huellas SHA-256, valida período y claves y crea data/processed/muestra.csv. El segundo regenera descriptivos, brechas p1–p99 y gráficos en results. Los CSV usan coma como separador y punto decimal. La primera ejecución requiere conexión al INDEC si los insumos no están en data/raw.
 
 ## Variables conservadas
 
@@ -42,7 +42,7 @@ Comparar cocientes horarios cambia la variable y la muestra. Para evaluar H3 pos
 
 ## Segunda etapa · Modelos ponderados
 
-El ejecutor procesa 01 a 04 en procesos independientes. Para reproducir desde una copia limpia se necesita internet en 01. Los notebooks 03 y 04 usan modelos.py y graficos.py. Las tablas lineal.csv y cuantilica.csv incluyen el coeficiente de Mujer, la brecha porcentual, n y diagnósticos. comparacion_mensual.csv y comparacion_horario.csv muestran M3 menos M2 en puntos porcentuales. Las seis figuras PNG son de 1920 × 1080.
+El ejecutor procesa 01 a 05 en procesos independientes. Para reproducir desde una copia limpia se necesita internet en 01. Los notebooks 03 y 04 usan modelos.py y graficos.py. Las tablas lineal.csv y cuantilica.csv incluyen el coeficiente de Mujer, la brecha porcentual, n y diagnósticos. comparacion_mensual.csv y comparacion_horario.csv muestran M3 menos M2 en puntos porcentuales. Las seis figuras PNG son de 1920 × 1080.
 
 ### Muestra y codificación
 
@@ -94,4 +94,12 @@ La brecha aumenta de M1 a M2 en los cuantiles mensuales estudiados. Al incluir h
 
 En results/colas.csv se informa el soporte por encima del cuantil ajustado. En M4 mensual, de P95 a P99 los casos estrictamente superiores bajan de 283 a 48 varones y de 223 a 46 mujeres. Sus tamaños efectivos de Kish caen de 90 a 19 y de 74 a 23. En P99 una observación concentra hasta 14,2 % del peso superior masculino y 11,2 % del femenino. Los empates y la concentración de pesos aconsejan no extrapolar el rebote. Estas medidas no son errores estándar.
 
-En el complemento horario, la brecha lineal pasa de 10,77 % a 19,88 % entre M2 y M3 y la mediana de 11,99 % a 21,80 %. La división por horas ya incorpora la jornada en la respuesta y el control lineal no equivale a restar log(horas). P99 horario en M4 alcanza 19,52 % frente a 8,64 % en P95. Una semana poco representativa afecta especialmente este indicador. No atribuimos los cambios a mecanismos causales o domésticos. Quedan pendientes intervalos, bootstrap y contrastes.
+En el complemento horario, la brecha lineal pasa de 10,77 % a 19,88 % entre M2 y M3 y la mediana de 11,99 % a 21,80 %. La división por horas ya incorpora la jornada en la respuesta y el control lineal no equivale a restar log(horas). P99 horario en M4 alcanza 19,52 % frente a 8,64 % en P95. Una semana poco representativa afecta especialmente este indicador. No atribuimos los cambios a mecanismos causales o domésticos. La sección siguiente incorpora inferencia aproximada. Queda pendiente el bootstrap.
+
+## Inferencia sobre log(P21)
+
+05_inferencia.ipynb ejecuta inferencia.py. Los CSV results/inferencia_coeficientes.csv, inferencia_wald.csv e inferencia_contrastes.csv contienen respectivamente coeficientes con EE e IC puntuales, Wald por bloque y pruebas de H1–H3. Las p muy pequeñas pueden redondearse a cero por precisión numérica.
+
+Covarianza sándwich por CODUSU (8.061 viviendas) con pesos fijos. En cuantiles usamos puntajes duales y núcleo gaussiano para la derivada, con ancho 1,06 × min(desvío, RIC/1,349) × viviendas^(-1/5). La columna ancho es un multiplicador para sensibilidad. Ver [Parente y Santos Silva](https://doi.org/10.1515/jem-2014-0011). Es una aproximación que no incorpora todas las etapas ni estratos del diseño. Los montos redondeados afectan especialmente a M1.
+
+H1 en M4 da p ajustada menor a 0,05 de P10 a P75. H2 rechaza igualdad de los seis coeficientes de Mujer en M1 y M2, pero no en M3 ni M4. H3 compara las brechas transformadas usando la covarianza entre modelos. La reducción resulta significativa en los seis cuantiles principales. Holm se aplica por familia de hipótesis. Lineal y P99 se presentan por separado. No se infiere causalidad.

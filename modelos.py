@@ -46,7 +46,7 @@ def muestras():
     return d, a
 
 
-def diseno(d, modelo):
+def diseno(d, modelo, nombres=False):
     x = d[["Mujer"]].copy()
     x.insert(0, "constante", 1.)
     if modelo >= 2:
@@ -59,10 +59,12 @@ def diseno(d, modelo):
     for campo, ref in referencias.items():
         indicadores = pd.get_dummies(d[campo], prefix=campo, dtype=float)
         x = x.join(indicadores.drop(columns=f"{campo}_{ref}"))
+    if nombres:
+        return x
     return x.to_numpy(float)
 
 
-def cuantil(x, y, w, q):
+def cuantil(x, y, w, q, devolver_dual=False):
     # Dual de la pérdida asimétrica ponderada: X' u = 0.
     # Cada individuo tiene límites propios. No se penalizan los coeficientes.
     n, k = x.shape
@@ -89,6 +91,8 @@ def cuantil(x, y, w, q):
             acumulada = w[j][orden].cumsum()
             valor = y[j][orden[np.searchsorted(acumulada, q*acumulada[-1])]]
             assert np.isclose(b[0] + sexo*b[1], valor, atol=1e-7)
+    if devolver_dual:
+        return b, np.asarray(solver.getSolution().col_value)
     return b, solver.getInfo().simplex_iteration_count
 
 
@@ -132,4 +136,5 @@ def estimar(cuantilica=False):
         pd.DataFrame(colas, columns="resultado modelo q mujer n_superior empates pct_peso_superior n_efectivo_superior max_peso_pct".split()).to_csv(
             R/"colas.csv", index=False, float_format="%.6g")
     return tabla
+
 
