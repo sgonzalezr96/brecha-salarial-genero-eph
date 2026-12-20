@@ -34,5 +34,6 @@ if __name__ == '__main__':
     if len(sys.argv)>1:
         ejecutar(Path(sys.argv[1]))
     else:
-        for archivo in sorted(Path('.').glob('0[12]_*.ipynb')):
+        for archivo in sorted(Path('.').glob('0[1234]_*.ipynb')):
             subprocess.run([sys.executable, __file__, str(archivo)], check=True)
+
