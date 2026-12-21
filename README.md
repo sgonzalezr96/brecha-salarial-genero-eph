@@ -37,5 +37,31 @@ La media mensual ponderada es $1.003.628 para mujeres y $1.297.296 para varones 
 
 Para 5.371 mujeres y 5.820 varones las horas son positivas y posibles. Se mantienen 203 casos de cero horas y tres con 999 solo en el análisis mensual. La jornada media es de 30,87 y 40,70 horas respectivamente. El ingreso horario aproximado, P21 / (horas × 52/12), tiene medianas de $6.346 y $6.250. Una semana atípica puede distorsionar el cociente, en especial con pocas horas. No se imputaron datos ni se recortaron valores extremos.
 
-Comparar cocientes horarios cambia la variable y la muestra. Para evaluar H3 posteriormente conviene comparar modelos de ingreso mensual con y sin horas sobre las mismas personas y medir por separado el cambio de muestra. Aquí no se ajustaron modelos ni se estimó incertidumbre del diseño complejo. La EPH cubre aglomerados urbanos. La selección por empleo asalariado e ingreso declarado, la no respuesta y las diferencias de composición limitan la generalización y la interpretación causal. CH04 no releva toda la diversidad de identidades de género.
+Comparar cocientes horarios cambia la variable y la muestra. Para evaluar H3 posteriormente conviene comparar modelos de ingreso mensual con y sin horas sobre las mismas personas y medir por separado el cambio de muestra. Los descriptivos no incorporan inferencia del diseño complejo. La EPH cubre aglomerados urbanos. La selección por empleo asalariado e ingreso declarado, la no respuesta y las diferencias de composición limitan la generalización y la interpretación causal. CH04 no releva toda la diversidad de identidades de género.
 
+
+## Video 3 · Regresión lineal
+
+Después de instalar los requisitos y ejecutar los notebooks, correr `python 03_modelos.py` desde la raíz. [Diapositivas y guion](video3.md) · [Resumen](results/modelos.csv) · [Coeficientes y pruebas individuales](results/coeficientes.csv) · [Contrastes conjuntos](results/wald.csv).
+
+|Modelo|Variables|Brecha|IC 95 % aproximado|R² ajustado|
+|---|---|---:|---:|---:|
+|M1|Sexo|30,3 %|26,6–33,8 %|0,053|
+|M2|M1 + edad, edad², educación y región|38,2 %|35,1–41,1 %|0,255|
+|M3|M2 + actividad y formalidad|16,6 %|12,5–20,5 %|0,472|
+|M4|M2 + horas semanales|22,6 %|19,0–26,0 %|0,424|
+|M5|M3 + horas semanales|9,9 %|5,7–13,9 %|0,543|
+
+![Brechas e intervalos por modelo](results/modelos.svg)
+
+Se ajusta ln(P21) por mínimos cuadrados ponderados con PONDIIO sobre los mismos 11.191 casos con horas válidas y formalidad conocida. La brecha es 100 × (1 − exp(β de mujer)) entre medias geométricas condicionales. En esos casos la brecha aritmética bruta es 22,5 %. El 22,6 % descriptivo inicial usa 11.397 casos. El 22,6 % de M4 corresponde a otra medida.
+
+La caída al sumar horas es de 15,6 puntos de M2 a M4 y 6,7 de M3 a M5. M3 y M4 son alternativas no anidadas. Las diferencias entre estimaciones son descriptivas. Los contrastes de Wald evalúan coeficientes dentro de cada modelo. La asociación es compatible con H3 y no identifica causas.
+
+### Cómo leer los contrastes
+
+Se centra la edad en 40 antes de elevarla al cuadrado. Las referencias son varón, secundaria completa (4), Gran Buenos Aires (1), comercio y empleo formal. Agrupamos PP04B_COD en 15 ramas amplias y una categoría residual según los cortes explícitos del script. Es una agrupación propia. Las horas efectivas de una semana pueden diferir de la jornada habitual.
+
+Con intercepto, educación tiene seis indicadores para siete niveles. Los códigos 1 a 7 representan primaria incompleta, primaria completa, secundaria incompleta, secundaria completa, superior incompleta, superior completa y sin instrucción. Para cada fila se contrasta β = 0 frente a β ≠ 0. Una diferencia porcentual respecto de la referencia se obtiene con 100 × (exp(β) − 1). El Wald de educación en M5 contrasta los seis ceros simultáneamente (χ² = 268,60, 6 grados de libertad, p < 0,001). Rechazar indica que al menos un nivel difiere de la referencia.
+
+Usamos aproximación normal bilateral y Wald χ² con HC3 al 5 %, sin corrección por comparaciones múltiples. HC3 contempla heterocedasticidad pero no todo el diseño complejo de la EPH. Los grupos pequeños requieren cautela. Los controles responden a las preguntas de investigación y no se eliminan automáticamente por su p-valor.
