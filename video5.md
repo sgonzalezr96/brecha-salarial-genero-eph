@@ -125,37 +125,31 @@ P99*|20,00 %|12,88 %|−0,13 a 24,19 %
 
 Volvamos al extremo superior. Sin controles, la brecha pasa de cero en el percentil noventa al veinte por ciento en el noventa y nueve. Pero en el modelo completo primero baja y después repunta. Solo cuarenta y tres varones y cuarenta y siete mujeres quedan por encima del umbral estimado para sus características. El intervalo es amplio e incluye cero. Por eso presentamos el repunte como un resultado exploratorio. No alcanza para confirmar un techo de cristal.
 
-## 4:20–5:00 · Conclusiones de la investigación
+## 4:20–5:00 · Resultados de las tres hipótesis
 
-**La jornada importa, pero la brecha persiste**
+**H1 · Existencia**  
+Con todos los controles, la brecha sigue siendo significativa en la regresión lineal y en P10, P25, P50 y P75 de M5.
 
-En la mediana, M5 estima una brecha del 11,03 % con todos los controles.
+**H2 · Variación**  
+La brecha varía significativamente entre percentiles en M1, M2 y M3. En M4 y M5 no detectamos diferencias significativas.
 
-Hipótesis|Qué encontramos
----|---
-H1 · Existencia|En M5 hay evidencia de brecha en P10, P25, P50 y P75.
-H2 · Variación|Detectamos diferencias entre percentiles en M1, M2 y M3.
-H3 · Jornada|Las brechas bajan al sumar horas en las dos comparaciones.
+**H3 · Jornada**  
+Al sumar horas, la brecha estimada baja en las 12 comparaciones principales. Seis reducciones son significativas tras el ajuste de Holm.
 
-**La EPH permite describir asociaciones. Estos modelos no identifican causas.**
+**El contraste entre percentiles abarca de P10 a P95. P99 es exploratorio.**
 
-Para cerrar, en los ingresos bajos vemos una brecha bruta mucho mayor que en la mediana. Ese patrón es compatible con lo que se conoce como suelo pegajoso. Con todos los controles ya no detectamos diferencias significativas entre percentiles. Aun así, la brecha persiste en varios puntos de la distribución. Las horas ayudan a entender parte de esa diferencia. La inferencia es aproximada porque el remuestreo no reproduce todo el diseño de la encuesta, y estos resultados por sí solos no permiten atribuir causas.
+Volvamos a las tres hipótesis. Primero, encontramos una brecha salarial que persiste incluso después de incorporar todos los controles. Segundo, detectamos diferencias entre percentiles en los tres primeros modelos. En los dos que incluyen las horas de trabajo, la evidencia no alcanza para afirmar que la brecha varíe entre percentiles. Tercero, al incorporar la jornada, las brechas estimadas disminuyen en las doce comparaciones principales. Seis reducciones son estadísticamente significativas después del ajuste por comparaciones múltiples.
 
-## 5:00–5:45 · Regresión lineal y cuantílica en M5
+## 5:00–5:55 · Conclusiones generales
 
-**¿Qué aporta mirar más allá del promedio?**
+**Regresión lineal**  
+La brecha entre medias geométricas pasa del 30,3 % sin controles al 9,9 % con todos los controles.
 
-Mismas 11.191 personas, mismos controles y misma ponderación.
+**Regresión cuantílica**  
+Sin controles, la brecha alcanza el 50 % en P10, el 27,3 % en la mediana y el 0 % en P90. En P95 vuelve a subir al 16,7 %.
 
-Método|Qué compara|Brecha estimada
----|---|---
-Lineal sobre ln(P21)|Medias geométricas|9,87 %
-Cuantílica en P10|Percentiles 10|13,67 %
-Cuantílica en P50|Medianas|11,03 %
-Cuantílica en P90|Percentiles 90|7,56 %
+**La brecha persiste tras el ajuste. Su magnitud y su distribución dependen de las características que comparamos.**
 
-**En M5 no detectamos diferencias significativas entre los seis percentiles principales (Wald, p = 0,286).**
-
-Para cerrar, volvamos a la pregunta del video tres. ¿Alcanza con mirar el promedio? La regresión lineal estima una brecha cercana al diez por ciento entre medias geométricas. La cuantílica nos permite ver algo más. En el percentil diez estimamos casi catorce por ciento, en la mediana once y en el noventa cerca de ocho. A primera vista parecen brechas distintas. Pero, con todos los controles, el test de Wald no nos permite afirmar que la brecha cambie a lo largo de la distribución.
+¿Qué aprendimos al combinar los dos métodos? La regresión lineal nos permitió resumir la brecha en una cifra para cada modelo. Pasamos de un treinta a un diez por ciento al considerar las características personales y laborales. La regresión cuantílica mostró algo que ese promedio ocultaba. Sin controles, la brecha es especialmente grande entre quienes menos ganan, un patrón compatible con el suelo pegajoso. En los ingresos más altos, el repunte no alcanza para confirmar un techo de cristal. En conjunto, encontramos desigualdades que persisten incluso al comparar personas con características similares. Los datos de la EPH nos permiten describir esas diferencias, pero no determinar cuánto se debe a discriminación.
 
 P99 es exploratorio. Los intervalos son puntuales. La corrección de Holm se aplica a las doce comparaciones de H3.
