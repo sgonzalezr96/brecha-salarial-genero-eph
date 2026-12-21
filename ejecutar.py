@@ -22,11 +22,13 @@ def ejecutar(ruta):
         celda['outputs'] = []
         if salida.getvalue():
             celda['outputs'].append(dict(output_type='stream', name='stdout', text=salida.getvalue()))
+        graficos = celda.get('metadata', {}).get('graficos', [])
         if 'guardar' in entorno:
-            for nombre in ['P21','horas','brecha']:
-                png = Path('results', nombre+'.png').read_bytes()
-                datos = {'image/png':base64.b64encode(png).decode('ascii')}
-                celda['outputs'].append(dict(output_type='display_data',data=datos,metadata={}))
+            graficos = ['P21','horas','brecha']
+        for nombre in graficos:
+            png = Path('results', nombre+'.png').read_bytes()
+            datos = {'image/png':base64.b64encode(png).decode('ascii')}
+            celda['outputs'].append(dict(output_type='display_data',data=datos,metadata={}))
     ruta.write_text(json.dumps(libro,ensure_ascii=False,indent=1),encoding='utf8')
     print(ruta, numero, 'celdas ejecutadas')
 
@@ -34,5 +36,5 @@ if __name__ == '__main__':
     if len(sys.argv)>1:
         ejecutar(Path(sys.argv[1]))
     else:
-        for archivo in sorted(Path('.').glob('0[12]_*.ipynb')):
+        for archivo in sorted(Path('.').glob('0[1-4]_*.ipynb')):
             subprocess.run([sys.executable, __file__, str(archivo)], check=True)
