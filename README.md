@@ -65,3 +65,21 @@ Se centra la edad en 40 antes de elevarla al cuadrado. Las referencias son varó
 Con intercepto, educación tiene seis indicadores para siete niveles. Los códigos 1 a 7 representan primaria incompleta, primaria completa, secundaria incompleta, secundaria completa, superior incompleta, superior completa y sin instrucción. Para cada fila se contrasta β = 0 frente a β ≠ 0. Una diferencia porcentual respecto de la referencia se obtiene con 100 × (exp(β) − 1). El Wald de educación en M5 contrasta los seis ceros simultáneamente (χ² = 268,60, 6 grados de libertad, p < 0,001). Rechazar indica que al menos un nivel difiere de la referencia.
 
 Usamos aproximación normal bilateral y Wald χ² con HC3 al 5 %, sin corrección por comparaciones múltiples. HC3 contempla heterocedasticidad pero no todo el diseño complejo de la EPH. Los grupos pequeños requieren cautela. Los controles responden a las preguntas de investigación y no se eliminan automáticamente por su p-valor.
+
+## Video 5 · Regresión cuantílica
+
+[Guion de cinco minutos](video5.md) · [Diapositivas para descargar y abrir en un navegador](video5.html) · [Brechas e intervalos](results/cuantiles.csv) · [Coeficientes](results/coeficientes_cuantiles.csv) · [Wald](results/wald_cuantiles.csv)
+
+Después de generar la muestra, ejecutar `python 04_cuantiles.py`. En las mismas 11.191 observaciones y con la misma especificación de M1 a M5, el programa minimiza la pérdida cuantílica de ln(P21) ponderada por PONDIIO mediante programación lineal dual. Cada ajuste usa toda la muestra. La brecha condicional para cada τ es 100 × (1 − exp(β de mujer en τ)). El indicador de sexo no interactúa con los controles.
+
+|Modelo|Q25|Mediana|Q75|
+|---|---:|---:|---:|
+|M1|40,0 %|27,3 %|13,3 %|
+|M2|42,4 %|35,5 %|29,0 %|
+|M3|16,0 %|14,9 %|17,0 %|
+|M4|22,0 %|22,7 %|22,5 %|
+|M5|8,2 %|11,0 %|9,8 %|
+
+En M1 y M5 estimamos la covarianza con 199 réplicas bootstrap por vivienda (CODUSU, semillas 202600 a 202798). Cada réplica comparte los mismos sorteos entre cuantiles. M1 equivale a tomar cuantiles ponderados por sexo. Los valores p individuales usan aproximación normal bilateral y los intervalos transforman los extremos del intervalo normal del coeficiente. Las celdas vacías en M2–M4 indican que solo se estimaron valores puntuales.
+
+Para H2 el contraste de Wald evalúa las diferencias entre coeficientes de mujer consecutivos, con dos grados de libertad. En M1 se rechaza la igualdad (p < 0,001). En M5 no se rechaza (p = 0,328), aunque cada coeficiente difiere significativamente de cero al 5 %. H3 se analiza descriptivamente al sumar horas. Los errores son aproximados por el número de réplicas, los empates en ingresos y el diseño complejo de la encuesta, que el remuestreo por vivienda no reproduce por completo.
