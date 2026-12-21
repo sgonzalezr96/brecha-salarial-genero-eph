@@ -2,9 +2,15 @@
 
 [Diapositivas para descargar y abrir en el navegador](video3.html) · [Todos los coeficientes](results/coeficientes.csv) · [Pruebas conjuntas](results/wald.csv)
 
+## Hipótesis de investigación
+
+- **H1.** Existe una brecha de ingreso mensual entre mujeres y varones asalariados. M1 estima la brecha sin controles.
+- **H2.** La brecha varía entre el primer cuartil, la mediana y el tercer cuartil. El video 5 aborda esta comparación. Para probar diferencias entre cuantiles hay que contrastarlas directamente.
+- **H3.** La brecha cambia al incorporar las horas semanales. Comparamos M2 con M4 y M3 con M5. Los cambios son descriptivos. El p-valor de horas contrasta su propio coeficiente.
+
 ## 0:00–0:25 · La brecha salarial en la EPH
 
-**¿Qué cambia al comparar jornadas iguales?**
+**¿Hay brecha salarial y qué cambia al incluir las horas?**
 
 11.191 personas asalariadas de 18 a 64 años en los cinco modelos.
 
@@ -37,7 +43,7 @@ Empecemos como en clase, reemplazando valores. Para los varones, M vale cero y q
 
 **Ŷ = 14,0402 − 0,4807 M + 0,00811 A − 0,000722 A² + E + R**
 
-A = edad − 40. E y R suman los términos de educación y región.
+A = edad − 40. A los 40 años, A y A² valen 0. E y R representan educación y región.
 
 Término|Coeficiente|Error HC3|z|Valor p
 ---|---|---|---|---
@@ -48,7 +54,7 @@ Superior completa|0,4481|0,0327|13,70|< 0,001
 
 **Rechazamos H₀ para mujer. La brecha sube al 38,2 %.**
 
-Ahora incorporamos la edad menos cuarenta y su cuadrado. Esto permite que la relación entre edad e ingreso cambie con la edad. También incluimos educación y región. Volvemos a probar si el coeficiente de mujer es cero. El valor p sigue por debajo del cinco por ciento y la brecha aumenta al 38,2 por ciento. Miren la última fila. Superior completa tiene un coeficiente positivo y significativo frente a secundaria completa. ¿Cómo evaluamos todos los niveles educativos a la vez?
+Elegimos 40 años como referencia porque está dentro de la muestra. A esa edad, los dos términos de edad valen cero. Así interpretamos la constante a los 40 años para el grupo de referencia. Centrar la edad no cambia la brecha ni las predicciones. Al incluir edad, educación y región, la brecha sube al 38,2 por ciento y sigue siendo significativa. ¿Cómo evaluamos los seis coeficientes de educación juntos?
 
 ## 1:45–2:30 · M2 · El test de Wald para educación
 
@@ -125,7 +131,7 @@ Controles previos|Sin horas|Con horas|Reducción
 Edad, educación y región|M2 · 38,2 %|M4 · 22,6 %|15,6 puntos
 Los anteriores más actividad y formalidad|M3 · 16,6 %|M5 · 9,9 %|6,7 puntos
 
-**¿Cómo cambia la brecha en los distintos cuartiles del ingreso?**
+**¿La brecha varía entre el primer cuartil, la mediana y el tercer cuartil?**
 
 Cuando ya controlamos por actividad y formalidad, sumar horas reduce la brecha en 6,7 puntos porcentuales. Estas diferencias describen asociaciones. Los errores robustos tampoco captan todo el diseño de la encuesta. Hasta acá estudiamos el promedio del logaritmo del ingreso. En el próximo video veremos cómo investigar la brecha en distintos puntos de la distribución con regresión cuantílica.
 
