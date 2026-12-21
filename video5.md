@@ -145,11 +145,15 @@ Volvamos a las tres hipótesis. Primero, encontramos una brecha salarial que per
 **Regresión lineal**  
 La brecha entre medias geométricas pasa del 30,3 % sin controles al 9,9 % con todos los controles.
 
-**Regresión cuantílica**  
-Sin controles, la brecha alcanza el 50 % en P10, el 27,3 % en la mediana y el 0 % en P90. En P95 vuelve a subir al 16,7 %.
+**Regresión cuantílica**
 
-**La brecha persiste tras el ajuste. Su magnitud y su distribución dependen de las características que comparamos.**
+Modelo|P10|Mediana|P90|P95
+---|---|---|---|---
+M1 · Sin controles|50,0 %|27,3 %|0,0 %|16,7 %
+M5 · Con controles|13,7 %|11,0 %|7,6 %|4,3 %
 
-¿Qué aprendimos al combinar los dos métodos? La regresión lineal nos permitió resumir la brecha en una cifra para cada modelo. Pasamos de un treinta a un diez por ciento al considerar las características personales y laborales. La regresión cuantílica mostró algo que ese promedio ocultaba. Sin controles, la brecha es especialmente grande entre quienes menos ganan, un patrón compatible con el suelo pegajoso. En los ingresos más altos, el repunte no alcanza para confirmar un techo de cristal. En conjunto, encontramos desigualdades que persisten incluso al comparar personas con características similares. Los datos de la EPH nos permiten describir esas diferencias, pero no determinar cuánto se debe a discriminación.
+**En M5 persiste la brecha en la mediana, pero no detectamos diferencias significativas entre los seis percentiles principales (p = 0,286).**
+
+¿Qué aprendimos al combinar los dos métodos? La regresión lineal muestra que la brecha entre medias geométricas pasa del treinta al diez por ciento al incorporar los controles. La cuantílica nos permite ver dónde cambia más. En el percentil diez pasamos del cincuenta al trece coma siete por ciento. En la mediana, del veintisiete al once por ciento. Sin controles, la mayor brecha en los ingresos bajos es compatible con el suelo pegajoso. Con todos los controles, la brecha persiste en la mediana, pero no detectamos diferencias significativas entre los seis percentiles principales. Estos resultados describen desigualdades sin determinar sus causas.
 
 P99 es exploratorio. Los intervalos son puntuales. La corrección de Holm se aplica a las doce comparaciones de H3.
