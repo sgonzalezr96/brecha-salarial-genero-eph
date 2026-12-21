@@ -141,4 +141,21 @@ H3 · Jornada|Las brechas bajan al sumar horas en las dos comparaciones.
 
 Para cerrar, en los ingresos bajos vemos una brecha bruta mucho mayor que en la mediana. Ese patrón es compatible con lo que se conoce como suelo pegajoso. Con todos los controles ya no detectamos diferencias significativas entre percentiles. Aun así, la brecha persiste en varios puntos de la distribución. Las horas ayudan a entender parte de esa diferencia. La inferencia es aproximada porque el remuestreo no reproduce todo el diseño de la encuesta, y estos resultados por sí solos no permiten atribuir causas.
 
+## 5:00–5:45 · Regresión lineal y cuantílica en M5
+
+**¿Qué aporta mirar más allá del promedio?**
+
+Mismas 11.191 personas, mismos controles y misma ponderación.
+
+Método|Qué compara|Brecha estimada
+---|---|---
+Lineal sobre ln(P21)|Medias geométricas|9,87 %
+Cuantílica en P10|Percentiles 10|13,67 %
+Cuantílica en P50|Medianas|11,03 %
+Cuantílica en P90|Percentiles 90|7,56 %
+
+**En M5 no detectamos diferencias significativas entre los seis percentiles principales (Wald, p = 0,286).**
+
+Para cerrar, volvamos a la pregunta del video tres. ¿Alcanza con mirar el promedio? La regresión lineal estima una brecha cercana al diez por ciento entre medias geométricas. La cuantílica nos permite ver algo más. En el percentil diez estimamos casi catorce por ciento, en la mediana once y en el noventa cerca de ocho. A primera vista parecen brechas distintas. Pero, con todos los controles, el test de Wald no nos permite afirmar que la brecha cambie a lo largo de la distribución.
+
 P99 es exploratorio. Los intervalos son puntuales. La corrección de Holm se aplica a las doce comparaciones de H3.
