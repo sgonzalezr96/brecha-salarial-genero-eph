@@ -77,7 +77,7 @@ Usamos aproximación normal bilateral y Wald χ² con HC3 al 5 %, sin correcció
 
 ## Regresión cuantílica · Resultados actualizados
 
-El informe preliminar usaba cuatro modelos. Su M3 corresponde al actual M4 y su M4 al actual M5 en cuanto a variables. El nuevo M3 incorpora actividad y formalidad sin horas. El análisis usa la misma codificación y las mismas 11.191 personas que el lineal. Las versiones iniciales del video 5 cubrían solo tres cuartiles.
+El informe preliminar usaba cuatro modelos. Su M3 corresponde al actual M4 y su M4 al actual M5 en cuanto a variables. El nuevo M3 incorpora actividad y formalidad sin horas. El análisis usa la misma codificación y las mismas 11.191 personas que el lineal. El [guion del video 5](video5.md) y las [diapositivas para descargar y abrir en el navegador](video5.html) cubren los siete cuantiles.
 
 Cada ajuste pondera por PONDIIO y estima un cuantil de ln(P21) en toda la muestra. La brecha porcentual es 100 × (1 − exp(β de mujer)). P99 se muestra por separado y queda fuera de las pruebas conjuntas principales.
 

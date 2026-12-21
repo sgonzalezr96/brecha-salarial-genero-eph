@@ -1,128 +1,144 @@
 # Video 5 · Regresión cuantílica aplicada a la EPH y conclusiones
 
-## 0:00–0:30 · La brecha salarial en tres cuartiles
+[Análisis reproducible](04_regresion_cuantilica.ipynb) · [Gráfico de los cinco modelos](results/cuantiles.png) · [Diapositivas HTML](video5.html)
 
-**¿La brecha cambia según el nivel de ingreso?**
+## 0:00–0:30 · La brecha salarial a lo largo de la distribución
 
-Usamos las mismas 11.191 personas asalariadas y los cinco modelos del video 3.
+**¿Dónde es mayor la diferencia de ingresos?**
 
-Cuartil|Posición en la distribución condicional
+Estimamos siete cuantiles para cada uno de los cinco modelos del video 3.
+
+Diseño|Regresión cuantílica ponderada
 ---|---
-Q25|Primer cuartil, percentil 25
-Q50|Mediana, percentil 50
-Q75|Tercer cuartil, percentil 75
+Muestra|11.191 personas asalariadas de 18 a 64 años
+Respuesta|Logaritmo natural del ingreso mensual de la ocupación principal
+Análisis principal|P10, P25, P50, P75, P90 y P95
+Exploración|P99, el extremo superior de la distribución
 
-**Cada regresión usa la muestra completa.**
+**Cada una de las 35 regresiones usa la muestra completa.**
 
-En el video tres vimos que, al incorporar las horas trabajadas, la brecha salarial estimada se achicaba. Ahora retomamos nuestra segunda hipótesis. ¿La diferencia es igual en distintos niveles de ingreso? Estimamos tres cuantiles con las mismas once mil ciento noventa y una personas. Para cada cuartil usamos toda la muestra. Lo que cambia es el punto de la distribución que estimamos.
+En el video tres, el modelo completo estimó una brecha del 9,9 por ciento entre medias geométricas. ¿Ese promedio refleja lo que pasa tanto en los ingresos bajos como en los altos? Para averiguarlo, aplicamos la regresión cuantílica a la EPH. Mantenemos el ponderador PONDIIO y usamos las mismas personas en los treinta y cinco ajustes.
 
 ## 0:30–1:05 · M1 · La brecha sin controles
 
 **Qτ[ln(P21) | M] = ατ + βτ M**
 
-M vale 1 para mujeres y 0 para varones. P21 es el ingreso mensual de la ocupación principal.
+M vale 1 para mujeres y 0 para varones. La brecha porcentual es 100 × (1 − exp(βτ)).
 
-Cuartil|Varones|Mujeres|β de mujer|Brecha
+Percentil|Varones|Mujeres|Brecha
+---|---|---|---
+P25|$800.000|$480.000|40,0 %
+P50|$1.100.000|$800.000|27,3 %
+P90|$2.000.000|$2.000.000|0,0 %
+P95|$3.000.000|$2.500.000|16,7 %
+
+**El empate en P90 no se mantiene en P95.**
+
+Empecemos con el modelo que incluye solo el sexo registrado. En el primer cuartil, el ingreso de las mujeres es de cuatrocientos ochenta mil pesos y el de los varones, ochocientos mil. La brecha es del cuarenta por ciento. Ahora miren el percentil noventa. Los dos grupos llegan a dos millones de pesos. Si termináramos ahí, nos perderíamos algo importante. Apenas cinco percentiles más arriba vuelve a aparecer una diferencia.
+
+## 1:05–1:45 · La brecha estimada en los cinco modelos
+
+**M2 incluye edad, edad², educación y región.**
+
+M3 suma actividad y formalidad a M2. M4 suma horas a M2 y M5 suma horas a M3. Brechas en %.
+
+Percentil|M1|M2|M3|M4|M5
+---|---|---|---|---|---
+P10|50,00|50,61|21,04|23,47|13,67
+P25|40,00|42,42|15,99|21,97|8,17
+P50|27,27|35,50|14,89|22,70|11,03
+P75|13,33|28,98|17,03|22,49|9,76
+P90|0,00|27,20|9,21|22,34|7,56
+P95|16,67|23,66|5,38|18,21|4,33
+P99*|20,00|27,18|14,84|20,80|12,88
+
+**En P10, la brecha baja del 50,61 % al 23,47 % de M2 a M4.**
+
+Cada fila muestra un percentil y cada columna, un modelo. Sigamos la primera fila. Sin controles, la brecha es del cincuenta por ciento. Al tener en cuenta la edad, la educación y la región cambia poco. Para ver qué pasa con la jornada, saltemos de M2 a M4. La brecha cae a menos de la mitad. Si además incorporamos la actividad económica y la formalidad, llegamos a una brecha cercana al catorce por ciento en el modelo completo.
+
+## 1:45–2:20 · H1 · ¿En qué percentiles hay brecha?
+
+**M5 compara personas con los mismos controles**
+
+Para cada percentil contrastamos H₀: βτ = 0 frente a H₁: βτ ≠ 0 al 5 %.
+
+Percentil|β de mujer|Brecha|IC del 95 %|Valor p
 ---|---|---|---|---
-Q25|$800.000|$480.000|−0,5108|40,0 %
-Q50|$1.100.000|$800.000|−0,3185|27,3 %
-Q75|$1.500.000|$1.300.000|−0,1431|13,3 %
+P10|-0,1470|13,67 %|7,42 a 19,50 %|< 0,001
+P25|-0,0853|8,17 %|3,94 a 12,22 %|< 0,001
+P50|-0,1169|11,03 %|6,77 a 15,10 %|< 0,001
+P75|-0,1027|9,76 %|5,18 a 14,11 %|< 0,001
+P90|-0,0786|7,56 %|-1,40 a 15,73 %|0,096
+P95|-0,0442|4,33 %|-4,84 a 12,69 %|0,343
+P99*|-0,1378|12,88 %|-0,13 a 24,19 %|0,052
 
-**Brecha = 100 × (1 − exp(β de mujer))**
+**En P10, P25, P50 y P75 rechazamos la hipótesis de brecha cero.**
 
-Como en la regresión lineal, usamos el logaritmo natural del ingreso y el ponderador PONDIIO. Empezamos solo con el sexo registrado. En el primer cuartil observamos ochocientos mil pesos para los varones y cuatrocientos ochenta mil para las mujeres. La diferencia equivale al cuarenta por ciento del ingreso de referencia. Al repetir el cálculo para la mediana y el tercer cuartil, la brecha se reduce al veintisiete y al trece por ciento, respectivamente.
+Miremos ahora el coeficiente de mujer dentro de cada percentil. En la mediana, el coeficiente de menos 0,117 equivale a una brecha del once por ciento. Su intervalo de confianza queda por encima de cero. Lo mismo ocurre en los percentiles diez, veinticinco y setenta y cinco. En los tres percentiles superiores los intervalos incluyen el cero. Eso significa que hay más incertidumbre sobre esas brechas.
 
-## 1:05–1:40 · M2 y M3 · Los controles laborales
+## 2:20–3:00 · H2 · ¿La brecha varía entre percentiles?
 
-**¿Qué cambia al incluir actividad y formalidad?**
+**El test de Wald compara seis coeficientes**
 
-M2 incluye sexo, edad, edad², educación y región. M3 agrega actividad y formalidad.
+H₀ plantea que los seis coeficientes de mujer son iguales. H₁ plantea que al menos uno difiere.
 
-Modelo|Q25|Q50|Q75
+Modelo|Wald χ² (5 gl)|Valor p|Decisión al 5 %
 ---|---|---|---
-M1 · Solo sexo|40,0 %|27,3 %|13,3 %
-M2 · Edad, educación y región|42,4 %|35,5 %|29,0 %
-M3 · M2 más actividad y formalidad|16,0 %|14,9 %|17,0 %
+M1|64,42|< 0,001|Rechazamos H₀
+M2|41,73|< 0,001|Rechazamos H₀
+M3|15,38|0,009|Rechazamos H₀
+M4|2,27|0,810|No rechazamos H₀
+M5|6,22|0,286|No rechazamos H₀
 
-**En Q25, la brecha pasa del 42,4 % al 16,0 % de M2 a M3.**
+**En M5 no rechazamos la igualdad de las seis brechas.**
 
-En el segundo modelo comparamos personas de la misma edad, nivel educativo y región. La brecha aumenta en los tres cuartiles y sigue siendo mayor en el primero. Cuando incorporamos también la rama de actividad y la formalidad laboral, el resultado cambia. En el primer cuartil pasa del cuarenta y dos al dieciséis por ciento. En el tercero queda cerca del diecisiete. Las estimaciones ahora se parecen mucho más.
+Que haya brecha en un percentil es una pregunta. Que cambie entre percentiles es otra. Con el test de Wald comparamos los seis coeficientes principales dentro de cada modelo. Para medir su incertidumbre, remuestreamos viviendas ciento noventa y nueve veces. En los tres primeros modelos rechazamos la igualdad. En los dos que incluyen horas, el valor p supera el cinco por ciento. No tenemos evidencia suficiente para afirmar que la brecha varía, aunque tampoco demostramos que sea constante.
 
-## 1:40–2:15 · M4 y M5 · La jornada laboral
+## 3:00–3:40 · H3 · ¿Cuánto cambia la brecha con las horas?
 
-**H3 · La brecha al incorporar horas semanales**
+**Seis de las doce reducciones son significativas**
 
-M4 suma horas a M2. M5 suma horas a M3 y reúne todos los controles.
+Restamos la brecha con horas de la brecha sin horas. La diferencia se mide en puntos porcentuales.
 
-Brecha estimada|Q25|Q50|Q75
+Comparación|P10|P25|P50|P75|P90|P95
+---|---|---|---|---|---|---
+M2 a M4|27,14†|20,45†|12,80†|6,48†|4,86|5,45
+M3 a M5|7,36|7,82†|3,86|7,27†|1,65|1,05
+
+**† Reducción significativa al 5 % tras la corrección de Holm.**
+
+Comparamos los modelos con y sin jornada manteniendo los demás controles. Todos los números son positivos, así que las doce brechas estimadas bajan. Para evaluar si la reducción es significativa usamos las mismas viviendas en cada par de modelos. Como hacemos doce pruebas, aplicamos la corrección de Holm para limitar los falsos positivos. Seis reducciones son significativas. La mayor aparece en el percentil diez al pasar de M2 a M4, con una caída de veintisiete puntos porcentuales.
+
+## 3:40–4:20 · ¿Hay indicios de un techo de cristal?
+
+**En M5, la brecha vuelve a subir en P99**
+
+Solo 90 personas superan el P99 estimado por M5. Por eso lo analizamos por separado.
+
+Percentil|Brecha en M1|Brecha en M5|IC del 95 % en M5
 ---|---|---|---
-M2 sin horas|42,4 %|35,5 %|29,0 %
-M4 con horas|22,0 %|22,7 %|22,5 %
-M3 sin horas|16,0 %|14,9 %|17,0 %
-M5 con horas|8,2 %|11,0 %|9,8 %
+P90|0,00 %|7,56 %|−1,40 a 15,73 %
+P95|16,67 %|4,33 %|−4,84 a 12,69 %
+P99*|20,00 %|12,88 %|−0,13 a 24,19 %
 
-**Al sumar horas, las seis estimaciones de la brecha disminuyen.**
+**El repunte de P99 es impreciso y no confirma un techo de cristal.**
 
-Para estudiar nuestra tercera hipótesis hacemos dos comparaciones. Primero sumamos las horas al segundo modelo y obtenemos el cuarto. Después las agregamos al tercero y obtenemos el quinto. En la mediana, por ejemplo, la brecha pasa del catorce coma nueve al once por ciento en esta segunda comparación. Las seis diferencias van en la misma dirección. Son cambios descriptivos entre modelos, sin una prueba específica de su magnitud.
+Volvamos al extremo superior. Sin controles, la brecha pasa de cero en el percentil noventa al veinte por ciento en el noventa y nueve. Pero en el modelo completo primero baja y después repunta. Solo cuarenta y tres varones y cuarenta y siete mujeres quedan por encima del umbral estimado para sus características. El intervalo es amplio e incluye cero. Por eso presentamos el repunte como un resultado exploratorio. No alcanza para confirmar un techo de cristal.
 
-## 2:15–2:55 · M5 · La brecha en cada cuartil
+## 4:20–5:00 · Conclusiones de la investigación
 
-**Qτ[ln(P21) | M, X] = ατ + βτ M + X′γτ**
+**La jornada importa, pero la brecha persiste**
 
-X reúne los controles de M5. En cada cuartil probamos H₀: βτ = 0 frente a H₁: βτ ≠ 0.
+En la mediana, M5 estima una brecha del 11,03 % con todos los controles.
 
-Cuartil|β de mujer|Brecha|IC del 95 %|Valor p
----|---|---|---|---
-Q25|−0,0853|8,2 %|3,9 a 12,2 %|0,00021
-Q50|−0,1169|11,0 %|6,8 a 15,1 %|< 0,00001
-Q75|−0,1027|9,8 %|5,2 a 14,1 %|0,00005
-
-**Al 5 %, rechazamos la hipótesis de brecha cero en cada cuartil.**
-
-En el modelo completo cada cuartil tiene su propia ecuación. La letra X representa todos los controles y beta mide la diferencia asociada al indicador de mujer. En la mediana, por ejemplo, el coeficiente es menos 0,1169. Aplicando la fórmula de la brecha, obtenemos un once por ciento. Los tres valores p están por debajo del cinco por ciento. Tenemos evidencia de brecha en cada cuartil. Queda una pregunta distinta. ¿Las tres brechas difieren significativamente entre sí?
-
-## 2:55–3:40 · H2 · Diferencias entre cuartiles
-
-**El test de Wald compara los tres coeficientes**
-
-H₀: β₂₅ = β₅₀ = β₇₅. La alternativa plantea que al menos uno difiere.
-
-Modelo|Wald χ²|Grados de libertad|Valor p
----|---|---|---
-M1 · Solo sexo|39,56|2|< 0,001
-M5 · Todos los controles|2,23|2|0,328
-
-**Rechazamos la igualdad en M1. En M5 no podemos rechazarla.**
-
-El test de Wald compara el coeficiente de mujer del primer cuartil con el de la mediana, y el de la mediana con el del tercer cuartil. Son dos restricciones. Para medir la incertidumbre volvimos a tomar muestras de viviendas y estimamos los tres cuartiles en cada repetición. Sin controles, el valor p es menor que 0,001. Con todos los controles, el valor p es 0,328. Por eso, en el modelo completo no tenemos evidencia suficiente para afirmar que las brechas difieran. Tampoco demostramos que sean iguales.
-
-## 3:40–4:15 · El promedio y la mediana en M5
-
-**¿Cómo se comparan los dos videos?**
-
-Las dos regresiones usan las mismas personas, los mismos controles y el ponderador PONDIIO.
-
-Método|Qué comparamos|Brecha
----|---|---
-Lineal sobre ln(P21)|Medias geométricas|9,9 %
-Cuantílica en Q50|Medianas|11,0 %
-
-**La regresión cuantílica también estima la brecha en Q25 y Q75.**
-
-Volvamos al resultado del video tres. Con todos los controles, la regresión lineal estimaba una brecha del nueve coma nueve por ciento entre medias geométricas. En la regresión cuantílica, la brecha en la mediana es del once por ciento. Son medidas distintas. La ventaja de mirar los cuartiles es que podemos investigar si la brecha se concentra en algún tramo de la distribución, incluso después de ajustar por las características observadas.
-
-## 4:15–5:00 · Conclusiones de la investigación
-
-**La brecha persiste al ajustar por la jornada**
-
-Los resultados corresponden a personas asalariadas de 18 a 64 años en los aglomerados urbanos de la EPH.
-
-Hipótesis|Resultado
+Hipótesis|Qué encontramos
 ---|---
-H1 · Existencia|En M5 hay evidencia de brecha en los tres cuartiles.
-H2 · Cuartiles|Detectamos diferencias en M1, pero no en M5.
-H3 · Jornada|La brecha estimada baja al sumar las horas en cada cuartil.
+H1 · Existencia|En M5 hay evidencia de brecha en P10, P25, P50 y P75.
+H2 · Variación|Detectamos diferencias entre percentiles en M1, M2 y M3.
+H3 · Jornada|Las brechas bajan al sumar horas en las dos comparaciones.
 
-**El análisis identifica asociaciones y no permite atribuir causas.**
+**La EPH permite describir asociaciones. Estos modelos no identifican causas.**
 
-Para cerrar, volvamos a las tres hipótesis. Primero, encontramos una brecha salarial en los tres cuartiles incluso después de ajustar por las variables observadas. Segundo, sin controles la diferencia es mayor en la parte baja de la distribución. Al incluir todos los controles ya no detectamos diferencias significativas entre cuartiles. Tercero, incorporar la jornada reduce las brechas estimadas. La inferencia es aproximada porque el remuestreo no reproduce todo el diseño de la EPH. Tampoco podemos determinar qué parte de la brecha se debe a discriminación.
+Para cerrar, en los ingresos bajos vemos una brecha bruta mucho mayor que en la mediana. Ese patrón es compatible con lo que se conoce como suelo pegajoso. Con todos los controles ya no detectamos diferencias significativas entre percentiles. Aun así, la brecha persiste en varios puntos de la distribución. Las horas ayudan a entender parte de esa diferencia. La inferencia es aproximada porque el remuestreo no reproduce todo el diseño de la encuesta, y estos resultados por sí solos no permiten atribuir causas.
+
+P99 es exploratorio. Los intervalos son puntuales. La corrección de Holm se aplica a las doce comparaciones de H3.
