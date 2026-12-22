@@ -131,9 +131,25 @@ Controles previos|Sin horas|Con horas|Reducción
 Edad, educación y región|M2 · 38,2 %|M4 · 22,6 %|15,6 puntos
 Los anteriores más actividad y formalidad|M3 · 16,6 %|M5 · 9,9 %|6,7 puntos
 
-**¿La brecha varía entre el primer cuartil, la mediana y el tercer cuartil?**
+**¿Qué tan bien se ajusta cada modelo a los datos?**
 
-Cuando ya controlamos por actividad y formalidad, sumar horas reduce la brecha en 6,7 puntos porcentuales. Estas diferencias describen asociaciones. Los errores robustos tampoco captan todo el diseño de la encuesta. Hasta acá estudiamos el promedio del logaritmo del ingreso. En el próximo video veremos cómo investigar la brecha en distintos puntos de la distribución con regresión cuantílica.
+Para aislar el cambio asociado a la jornada, comparamos modelos que mantienen los demás controles. Al pasar de M2 a M4, la brecha estimada baja 15,6 puntos porcentuales. De M3 a M5, baja 6,7 puntos. Estas diferencias describen asociaciones. Ahora veamos cómo se ajusta cada modelo a los datos.
+
+## 5:00–5:45 · Brecha salarial y ajuste de los cinco modelos
+
+El R² ajustado mide el ajuste del modelo sobre ln(P21) y tiene en cuenta la cantidad de parámetros.
+
+Modelo|Variables incluidas|Brecha|R² ajustado
+---|---|---|---
+M1|Sexo|30,3 %|0,053
+M2|M1 + edad, edad², educación y región|38,2 %|0,255
+M3|M2 + actividad y formalidad|16,6 %|0,472
+M4|M2 + horas semanales|22,6 %|0,424
+M5|M3 + horas semanales|9,9 %|0,543
+
+**M5 alcanza el mayor R² ajustado (0,543). La brecha estimada es del 9,9 %.**
+
+Las dos últimas columnas responden preguntas distintas. La brecha compara los ingresos de mujeres y varones. El erre cuadrado ajustado indica qué proporción de la variación del logaritmo del ingreso recoge el modelo, teniendo en cuenta cuántos parámetros estimamos. En M5, el 54,3 por ciento se refiere a esa variación. La brecha estimada es del 9,9 por ciento. La inferencia es aproximada porque los errores robustos no captan todo el diseño de la encuesta. ¿Cómo cambia la brecha en distintos niveles de ingreso? Para estudiarlo, pasamos a la regresión cuantílica.
 
 ## Apoyo para la exposición
 
