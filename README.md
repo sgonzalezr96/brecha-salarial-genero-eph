@@ -51,7 +51,7 @@ Comparar cocientes horarios cambia la variable y la muestra. Comparamos modelos 
 
 ## Video 3 · Regresión lineal
 
-Para repetir solo una etapa después de 01, usar `python 03_modelos.py` o `python 04_cuantiles.py` desde la raíz. [Diapositivas y guion](video3.md) · [Resumen](results/modelos.csv) · [Coeficientes y pruebas individuales](results/coeficientes.csv) · [Contrastes conjuntos](results/wald.csv).
+Para repetir solo una etapa después de 01, usar `python 03_modelos.py` o `python 04_cuantiles.py` desde la raíz. [Diapositivas](video3.html) · [Resumen](results/modelos.csv) · [Coeficientes y pruebas individuales](results/coeficientes.csv) · [Contrastes conjuntos](results/wald.csv).
 
 |Modelo|Variables|Brecha|IC 95 % aproximado|R² ajustado|
 |---|---|---:|---:|---:|
@@ -77,7 +77,7 @@ Usamos aproximación normal bilateral y Wald χ² con HC3 al 5 %, sin correcció
 
 ## Regresión cuantílica · Resultados actualizados
 
-El informe preliminar usaba cuatro modelos. Su M3 corresponde al actual M4 y su M4 al actual M5 en cuanto a variables. El nuevo M3 incorpora actividad y formalidad sin horas. El análisis usa la misma codificación y las mismas 11.191 personas que el lineal. El [guion del video 5](video5.md) y las [diapositivas para descargar y abrir en el navegador](video5.html) cubren los siete cuantiles.
+El informe preliminar usaba cuatro modelos. Su M3 corresponde al actual M4 y su M4 al actual M5 en cuanto a variables. El nuevo M3 incorpora actividad y formalidad sin horas. El análisis usa la misma codificación y las mismas 11.191 personas que el lineal. Las [diapositivas para descargar y abrir en el navegador](video5.html) cubren los siete cuantiles.
 
 Cada ajuste pondera por PONDIIO y estima un cuantil de ln(P21) en toda la muestra. La brecha porcentual es 100 × (1 − exp(β de mujer)). P99 se muestra por separado y queda fuera de las pruebas conjuntas principales.
 
